@@ -24,6 +24,7 @@ export type Database = {
           type: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           case_id: string
@@ -64,6 +65,7 @@ export type Database = {
           total_estate: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           created_at?: string
@@ -99,6 +101,7 @@ export type Database = {
           share_amount: number | null
           share_fraction: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_id: string
           case_id: string
@@ -136,6 +139,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null

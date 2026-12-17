@@ -8,7 +8,10 @@
     "dashboard": "Dashboard",
     "newCase": "New Case",
     "language": "Language",
-    "darkMode": "Dark Mode"
+    "darkMode": "Dark Mode",
+    "settings": "Settings",
+    "workspace": "Workspace",
+    "menu": "Open navigation menu"
   },
   "dashboard": {
     "title": "My Cases",
@@ -57,6 +60,16 @@
     "orContinue": "Or continue with",
     "confirmPassword": "Confirm Password",
     "passwordMismatch": "Passwords do not match"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your GadoPro preferences.",
+    "language": "Language",
+    "languageDescription": "Choose the language used across GadoPro.",
+    "appearance": "Appearance",
+    "appearanceDescription": "Adjust how GadoPro looks on this device.",
+    "darkMode": "Dark mode",
+    "darkModeDescription": "Use a darker color scheme for low-light environments."
   },
   "gadobot": {
     "subtitle": "AI Faraid Assistant",

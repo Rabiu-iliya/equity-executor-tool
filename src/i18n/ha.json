@@ -8,7 +8,10 @@
     "dashboard": "Babban Shafi",
     "newCase": "Sabon Shari'a",
     "language": "Harshe",
-    "darkMode": "Yanayin Duhu"
+    "darkMode": "Yanayin Duhu",
+    "settings": "Saituna",
+    "workspace": "Wurin Aiki",
+    "menu": "Buɗe menu na kewayawa"
   },
   "dashboard": {
     "title": "Shari'o'i Na",
@@ -38,7 +41,40 @@
     "back": "Koma Baya",
     "viewDetails": "Duba Cikakkun Bayanai",
     "calculate": "Lissafa Rabo",
-    "recalculate": "Sake Lissafi"
+    "recalculate": "Sake Lissafi",
+    "export": "Fitar da Rahoto",
+    "exported": "An fitar da rahoton cikin nasara",
+    "created": "An ƙirƙiri shari'a",
+    "deleted": "An goge shari'a"
+  },
+  "auth": {
+    "welcome": "Barka da zuwa GadoPro",
+    "welcomeDesc": "Shiga domin sarrafa shari'o'in gadonka cikin tsaro",
+    "signIn": "Shiga",
+    "signUp": "Ƙirƙiri Asusu",
+    "signOut": "Fita",
+    "email": "Imel",
+    "password": "Kalmar Sirri",
+    "fullName": "Cikakken Suna",
+    "passwordHint": "Aƙalla haruffa 8",
+    "orContinue": "Ko ci gaba da",
+    "confirmPassword": "Tabbatar da Kalmar Sirri",
+    "passwordMismatch": "Kalmomin sirri ba su yi daidai ba"
+  },
+  "settings": {
+    "title": "Saituna",
+    "subtitle": "Sarrafa abubuwan da kake so a GadoPro.",
+    "language": "Harshe",
+    "languageDescription": "Zaɓi harshen da za a yi amfani da shi a ko'ina cikin GadoPro.",
+    "appearance": "Bayyanar",
+    "appearanceDescription": "Daidaita yadda GadoPro yake bayyana a wannan na'ura.",
+    "darkMode": "Yanayin duhu",
+    "darkModeDescription": "Yi amfani da launuka masu duhu idan haske bai yi yawa ba."
+  },
+  "gadobot": {
+    "subtitle": "Mataimakin AI na Fara'id",
+    "greeting": "Assalamu alaikum! Ni GadoBot ne, mataimakinka na AI kan gado bisa Musulunci. Ka tambaye ni game da Fara'id, lissafin rabon gado, ko yadda ake amfani da GadoPro.",
+    "placeholder": "Tambaya game da rabon gado..."
   },
   "heir": {
     "title": "Magada",
@@ -95,7 +131,8 @@
     "amount": "Adadi",
     "totalDistributed": "Jimillar An Raba",
     "remainder": "Ragowar",
-    "noCalculation": "Ƙara magada da dukiyoyi domin yin lissafi"
+    "noCalculation": "Ƙara magada da dukiyoyi domin yin lissafi",
+    "done": "An lissafa rabon gado"
   },
   "common": {
     "loading": "Ana Loda...",

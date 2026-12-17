@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
 import en from './en.json';
+import ha from './ha.json';
 import zh from './zh.json';
 import es from './es.json';
 import hi from './hi.json';
@@ -25,6 +26,7 @@ import th from './th.json';
 
 export const languages = [
   { code: 'en', name: 'English', dir: 'ltr' },
+  { code: 'ha', name: 'Hausa', dir: 'ltr' },
   { code: 'zh', name: '中文', dir: 'ltr' },
   { code: 'es', name: 'Español', dir: 'ltr' },
   { code: 'hi', name: 'हिन्दी', dir: 'ltr' },
@@ -54,6 +56,7 @@ i18n
   .init({
     resources: {
       en: { translation: en },
+      ha: { translation: ha },
       zh: { translation: zh },
       es: { translation: es },
       hi: { translation: hi },

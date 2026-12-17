@@ -6,26 +6,17 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { LayoutDashboard, Plus, Moon, Sun, Scale, Menu, LogOut, UserCircle } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { LayoutDashboard, Plus, Moon, Sun, Scale, Menu, LogOut, UserCircle, Settings } from 'lucide-react';
+import { useState } from 'react';
+import { useTheme } from '@/contexts/ThemeContext';
 
 export default function Header() {
   const { t, i18n } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const { dark, toggleDark } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark);
-    localStorage.setItem('gadopro_theme', dark ? 'dark' : 'light');
-  }, [dark]);
-
-  useEffect(() => {
-    const saved = localStorage.getItem('gadopro_theme');
-    if (saved === 'dark') setDark(true);
-  }, []);
 
   const handleSignOut = async () => {
     await signOut();
@@ -39,6 +30,9 @@ export default function Header() {
       </Button>
       <Button variant={location.pathname === '/case/new' ? 'default' : 'ghost'} size="sm" asChild onClick={onClick}>
         <Link to="/case/new"><Plus className="me-1 h-4 w-4" />{t('nav.newCase')}</Link>
+      </Button>
+      <Button variant={location.pathname === '/settings' ? 'default' : 'ghost'} size="sm" asChild onClick={onClick}>
+        <Link to="/settings"><Settings className="me-1 h-4 w-4" />{t('nav.settings')}</Link>
       </Button>
     </>
   );
@@ -56,11 +50,6 @@ export default function Header() {
           <span className="text-lg sm:text-xl font-bold tracking-tight truncate">{t('app.name')}</span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-2">
-          <NavLinks />
-        </nav>
-
         <div className="flex items-center gap-1 sm:gap-2">
           {/* Language selector — compact on mobile */}
           <Select value={i18n.language} onValueChange={(v) => i18n.changeLanguage(v)}>
@@ -74,7 +63,7 @@ export default function Header() {
             </SelectContent>
           </Select>
 
-          <Button variant="ghost" size="icon" className="h-9 w-9 hidden sm:inline-flex" onClick={() => setDark(!dark)}>
+          <Button variant="ghost" size="icon" className="h-9 w-9 hidden sm:inline-flex" onClick={toggleDark} aria-label={t('nav.darkMode')}>
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
 
@@ -105,7 +94,7 @@ export default function Header() {
           {/* Mobile menu */}
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="h-9 w-9 md:hidden">
+              <Button variant="ghost" size="icon" className="h-9 w-9 min-[900px]:hidden" aria-label={t('nav.menu')}>
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
@@ -117,7 +106,7 @@ export default function Header() {
               </SheetHeader>
               <div className="flex flex-col gap-2 mt-6">
                 <NavLinks onClick={() => setMenuOpen(false)} />
-                <Button variant="ghost" size="sm" className="justify-start" onClick={() => { setDark(!dark); }}>
+                <Button variant="ghost" size="sm" className="justify-start" onClick={toggleDark}>
                   {dark ? <Sun className="me-2 h-4 w-4" /> : <Moon className="me-2 h-4 w-4" />}
                   {t('nav.darkMode')}
                 </Button>

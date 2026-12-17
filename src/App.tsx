@@ -10,6 +10,7 @@ import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import NewCase from "./pages/NewCase";
 import CaseDetail from "./pages/CaseDetail";
+import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 import './i18n';
 
@@ -31,6 +32,7 @@ const App = () => (
                 <Route path="/index.html" element={<Navigate to="/" replace />} />
                 <Route path="/case/new" element={<NewCase />} />
                 <Route path="/case/:id" element={<CaseDetail />} />
+                <Route path="/settings" element={<Settings />} />
               </Route>
             </Route>
             <Route path="*" element={<NotFound />} />

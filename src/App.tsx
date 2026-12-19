@@ -11,7 +11,9 @@ import Dashboard from "./pages/Dashboard";
 import NewCase from "./pages/NewCase";
 import CaseDetail from "./pages/CaseDetail";
 import Settings from "./pages/Settings";
+import Manual from "./pages/Manual";
 import NotFound from "./pages/NotFound";
+import { CurrencyProvider } from "./context/currencyContext";
 import './i18n';
 
 const queryClient = new QueryClient();
@@ -23,20 +25,23 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
-          <Routes>
-            <Route path="/auth" element={<Auth />} />
-            <Route element={<ProtectedRoute />}>
-              <Route element={<Layout />}>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/index" element={<Navigate to="/" replace />} />
-                <Route path="/index.html" element={<Navigate to="/" replace />} />
-                <Route path="/case/new" element={<NewCase />} />
-                <Route path="/case/:id" element={<CaseDetail />} />
-                <Route path="/settings" element={<Settings />} />
+          <CurrencyProvider>
+            <Routes>
+              <Route path="/auth" element={<Auth />} />
+              <Route element={<ProtectedRoute />}>
+                <Route element={<Layout />}>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/index" element={<Navigate to="/" replace />} />
+                  <Route path="/index.html" element={<Navigate to="/" replace />} />
+                  <Route path="/case/new" element={<NewCase />} />
+                  <Route path="/case/:id" element={<CaseDetail />} />
+                  <Route path="/settings" element={<Settings />} />
+                  <Route path="/manual" element={<Manual />} />
+                </Route>
               </Route>
-            </Route>
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </CurrencyProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
